@@ -23,7 +23,18 @@ const FORMULA =
   "listing every assumption you made. " +
   "Done = builds clean, lints clean, tests green, README accurate.";
 
+// The gate for this Mini is 1–1000 chars: refuse to write an entry.txt
+// that would exceed it, so a too-long formula fails loudly here instead
+// of silently failing the grader.
+const MAX_FORMULA_CHARS = 1000;
+
 function main(): void {
+  if (FORMULA.length === 0 || FORMULA.length > MAX_FORMULA_CHARS) {
+    console.error(
+      `Formula is ${FORMULA.length} chars; the gate requires 1–${MAX_FORMULA_CHARS}.`,
+    );
+    process.exit(1);
+  }
   // The grader sets MAKEFUN_OUTPUT_DIR; otherwise fall back to the
   // repository's own output/ directory.
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(import.meta.dirname, "output");
